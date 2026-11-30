@@ -6,46 +6,58 @@ from datetime import date
 
 
 
-/* Animated broken diagonal lines */
+
+st.markdown("""
+<style>
+
+/* Grey background */
+.stApp {
+    background: #383838;
+}
+
+/* Broken diagonal moving lines */
 .stApp::before {
     content: "";
     position: fixed;
-    inset: -100%;
-    width: 300%;
-    height: 300%;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
 
     background-image:
-        linear-gradient(
-            135deg,
-            transparent 48%,
-            rgba(255,255,255,0.15) 49%,
-            rgba(255,255,255,0.15) 50%,
-            transparent 51%
-        ),
-        linear-gradient(
-            45deg,
-            transparent 48%,
-            rgba(255,255,255,0.15) 49%,
-            rgba(255,255,255,0.15) 50%,
-            transparent 51%
-        );
+        linear-gradient(135deg,
+            transparent 0 42%,
+            rgba(255,255,255,0.18) 42% 43%,
+            transparent 43% 100%),
+
+        linear-gradient(135deg,
+            transparent 0 72%,
+            rgba(255,255,255,0.18) 72% 73%,
+            transparent 73% 100%);
 
     background-size: 180px 180px;
     background-position: 0 0, 90px 90px;
 
-    animation: movingLines 25s linear infinite;
-    pointer-events: none;
-    z-index: 0;
+    animation: diagonalMove 18s linear infinite;
 }
 
-@keyframes movingLines {
+/* Keep Streamlit content visible */
+.stApp > header,
+.stApp .main {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes diagonalMove {
     from {
-        transform: translate(0, 0);
+        background-position: 0 0, 90px 90px;
     }
     to {
-        transform: translate(150px, 150px);
+        background-position: 180px 180px, 270px 270px;
     }
 }
+
+</style>
+""", unsafe_allow_html=True)
 
 
 # ==========================================
