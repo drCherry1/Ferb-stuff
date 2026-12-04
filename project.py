@@ -3,6 +3,7 @@ import streamlit as st
 import random 
 import pandas as pd
 from datetime import date
+from io import BytesIO
 
 
 
@@ -1906,15 +1907,18 @@ if st.session_state.transactions:
 
     # DOWNLOAD CSV
 
-    csv_data = df.to_csv(index=False).encode("utf-8")
+    excel_buffer = BytesIO()
 
-    st.download_button(
-        "⬇️ Download Transactions as CSV",
-        data=csv_data,
-        file_name="student_money_transactions.csv",
-        mime="text/csv",
-        use_container_width=True
-    )
+with pd.ExcelWriter(excel_buffer, engine="openpyxl") as writer:
+    df.to_excel(writer, index=False, sheet_name="Transactions")
+
+st.download_button(
+    "⬇️ Download Transactions as Excel",
+    data=excel_buffer.getvalue(),
+    file_name="student_money_transactions.xlsx",
+    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    use_container_width=True
+)
 
     # CLEAR ALL TRANSACTIONS
 
