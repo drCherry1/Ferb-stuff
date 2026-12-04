@@ -1,20 +1,12 @@
 
 
 import streamlit as st
-import random
+import random 
 import pandas as pd
 from datetime import date
-from io import BytesIO
 
-st.set_page_config(
-    page_title="Student Dashboard & Money Manager",
-    page_icon="🎓",
-    layout="centered"
-)
 
-# ==========================================
-# ANIMATED GREY BACKGROUND
-# ==========================================
+
 
 st.markdown("""
 <style>
@@ -67,6 +59,16 @@ st.markdown("""
 
 </style>
 """, unsafe_allow_html=True)
+
+
+# ==========================================
+# PAGE SETTINGS
+# ==========================================
+st.set_page_config(
+    page_title="My Profile",
+    page_icon="👤",
+    layout="centered"
+)
 
 
 # ==========================================
@@ -1166,7 +1168,6 @@ else:
 
             st.rerun()
 
-
 # ==========================================
 # GUESS THE NUMBER GAME
 # ==========================================
@@ -1178,7 +1179,6 @@ st.write(
     "Choose a difficulty, decide how many guesses "
     "you want, and try to find the secret number!"
 )
-
 
 # GAME SESSION STATE
 
@@ -1430,6 +1430,9 @@ elif st.session_state.number_game_won is False:
     )
 
 
+
+
+
 # ==========================================
 # MY TO-DO LIST
 # ==========================================
@@ -1616,8 +1619,19 @@ else:
     st.info("No tasks yet. Add your first task!")
 
 
+
 # ==========================================
-# MONEY MANAGER SESSION STATE
+# PAGE SETTINGS
+# ==========================================
+
+st.set_page_config(
+    page_title="Student Money Manager",
+    page_icon="💰",
+    layout="centered"
+)
+
+# ==========================================
+# SESSION STATE
 # ==========================================
 
 if "transactions" not in st.session_state:
@@ -1634,7 +1648,7 @@ if "money_error" not in st.session_state:
 
 
 # ==========================================
-# MONEY MANAGER HELPER FUNCTIONS
+# HELPER FUNCTIONS
 # ==========================================
 
 def add_transaction():
@@ -1680,10 +1694,9 @@ def clear_transactions():
 
 
 # ==========================================
-# MONEY MANAGER HEADER
+# HEADER
 # ==========================================
 
-st.markdown("---")
 st.title("💰 Student Money Manager")
 
 st.write(
@@ -1892,36 +1905,19 @@ if st.session_state.transactions:
                 args=(item["id"],)
             )
 
+    # DOWNLOAD CSV
 
-    # ======================================
-    # DOWNLOAD AS EXCEL
-    # ======================================
+csv_data = df.to_csv(index=False).encode("utf-8")
 
-    excel_buffer = BytesIO()
+st.download_button(
+    "⬇️ Download Transactions as CSV",
+    data=csv_data,
+    file_name="student_money_transactions.csv",
+    mime="text/csv",
+    use_container_width=True
+)
 
-    with pd.ExcelWriter(
-        excel_buffer,
-        engine="openpyxl"
-    ) as writer:
-
-        df.to_excel(
-            writer,
-            index=False,
-            sheet_name="Transactions"
-        )
-
-    st.download_button(
-        "⬇️ Download Transactions as Excel",
-        data=excel_buffer.getvalue(),
-        file_name="student_money_transactions.xlsx",
-        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        use_container_width=True
-    )
-
-
-    # ======================================
     # CLEAR ALL TRANSACTIONS
-    # ======================================
 
     st.button(
         "🧹 Clear All Transactions",
@@ -1978,6 +1974,9 @@ st.markdown("---")
 st.caption(
     "Tip: Record transactions regularly to keep your balance accurate."
 )
+
+
+
 
 
 
